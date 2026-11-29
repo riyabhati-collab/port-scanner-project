@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Port Scanner Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>PORT SCANNER</h1>
+
+        <p class="subtitle">
+            Network Security Analysis Dashboard
+        </p>
+
+        <div class="scanner-box">
+
+            <h2>Scan Target</h2>
+
+            <form method="POST" action="/">
+
+                <input
+                    type="text"
+                    name="ip"
+                    placeholder="Enter IP Address"
+                    required
+                >
+
+                <button type="submit">
+                    SCAN
+                </button>
+
+            </form>
+
+            {% if result %}
+                <div class="result">
+                    {{ result }}
+                </div>
+            {% endif %}
+
+        </div>
+ 
+       <section class="instructions">
+    <h2>How to Use</h2>
+    <ol>
+        <li>Enter localhost IP address: 127.0.0.1</li>
+        <li>Click on the SCAN button.</li>
+        <li>Wait for the scan result.</li>
+        <li>Check which selected ports are open or closed.</li>
+    </ol>
+</section>
+<section class="instructions">
+    <h2>Common Port Details</h2>
+    <ul>
+        <li>Port 22 - SSH (Secure Shell)</li>
+        <li>Port 80 - HTTP (Web Traffic)</li>
+        <li>Port 443 - HTTPS (Secure Web Traffic)</li>
+        <li>Port 5000 - Flask Development Server</li>
+        <li>Port 8000 - Alternative Web Server</li>
+    </ul>
+</section>
+        <footer>
+            College Mini Project | Port Scanner
+        </footer>
+
+    </div>
+
+</body>
+</html>
